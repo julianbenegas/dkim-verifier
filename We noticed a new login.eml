@@ -1,0 +1,561 @@
+Delivered-To: julianbenegas99@gmail.com
+Received: by 2002:a05:6358:90c7:b0:212:9071:8a5d with SMTP id e7csp90441rwe;
+        Fri, 19 Sep 2025 04:03:53 -0700 (PDT)
+X-Google-Smtp-Source: AGHT+IG78r8mA1dqwMQEdbnExkr/s2nYm7MPgCoGFeWv3Q04debKjcdepHlD31hKYKlssY5Tre/4
+X-Received: by 2002:a05:6a20:939f:b0:24f:22af:ea26 with SMTP id adf61e73a8af0-2927182c46dmr4448055637.45.1758279833580;
+        Fri, 19 Sep 2025 04:03:53 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1758279833; cv=none;
+        d=google.com; s=arc-20240605;
+        b=Z4+sHV1mQBqk8iz6OHymBEQieyvYPVqT3u5L94YQLWSQtjgOX710YAhp+bD6Qh75VV
+         ZyPrX7WQqODo0qkxigloVRH4oZueOd0xgQqCnmTg+BWpaIO6xshJWywTZB+cwdKW9k/2
+         95GtrPcH332YoWiToRemYXXkNeReWC2ghHbvW0SyOz9Rh89rVlWfZQl/4T0Wt0e1bMIT
+         EkO7fB53JNaqMSNK45lR+NueXJLh158A0je1zDPZW9fqF/eSDqZ10hUezp5L2T63qy9q
+         IWfintQDB+MHqU75OnvBUSHOy+VZdfZq9G/zAqaYxR212KLQcexxlfU+nbCJ7Jx32GVa
+         gMKg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20240605;
+        h=feedback-id:date:message-id:content-transfer-encoding:mime-version
+         :subject:to:from:dkim-signature:dkim-signature;
+        bh=rfnvt/3oRZ5J7irnGKug+HJDqSbzJcapi4Jeqh6ZDI4=;
+        fh=8QxJYbTkGJfz2TYTrWlDD04u7tf5VuWLNQDv+e2s3F0=;
+        b=E+2T6u45QYvbIHN89aMxVxWba44wT9qvMJLAQg1lkpwK3CbNAzrNB/bfetPD5Pa2zJ
+         Z0BMBKL0V4XmdN2C1VqOiGqxqtNAYGbVziJsAKwrlkIPrYKS4WZaSgFbckYf/xEHnsrw
+         xe4VIC3TNWyMDn9JUdNVpXJlKvr2f25gQvWrBgfdjlAuKnagScYCNizAzJmDGb+EsSby
+         xcDHVNRJjXHucoF7NKUdk7MTpvNa6rWJ7Op78XkDyQnT00vV8TX2Tk4qwV2wf7wXLOZl
+         qAPxlMYYRaVhNoefMGh4rBasauI+bwTd9BimJm22W4EGyNeCbF5rQ8w5c6aR6AHBVeih
+         Q+Yw==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@mail2.disneyplus.com header.s=qjszkp75bktlordoct7k4kaknmjvpokh header.b="ROpoLX4/";
+       dkim=pass header.i=@amazonses.com header.s=gdwg2y3kokkkj5a55z2ilkup5wp5hhxx header.b="UG7L/zET";
+       spf=pass (google.com: domain of 0101019961a515f3-a384ac7b-dc09-4082-a908-3926290578ae-000000@from-us-west-2.mail2.disneyplus.com designates 69.169.237.12 as permitted sender) smtp.mailfrom=0101019961a515f3-a384ac7b-dc09-4082-a908-3926290578ae-000000@from-us-west-2.mail2.disneyplus.com;
+       dmarc=pass (p=QUARANTINE sp=QUARANTINE dis=NONE) header.from=disneyplus.com
+Return-Path: <0101019961a515f3-a384ac7b-dc09-4082-a908-3926290578ae-000000@from-us-west-2.mail2.disneyplus.com>
+Received: from b237-12.smtp-out.us-west-2.amazonses.com (b237-12.smtp-out.us-west-2.amazonses.com. [69.169.237.12])
+        by mx.google.com with ESMTPS id 41be03b00d2f7-b54ff3f90b9si3425933a12.409.2025.09.19.04.03.53
+        for <julianbenegas99@gmail.com>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Fri, 19 Sep 2025 04:03:53 -0700 (PDT)
+Received-SPF: pass (google.com: domain of 0101019961a515f3-a384ac7b-dc09-4082-a908-3926290578ae-000000@from-us-west-2.mail2.disneyplus.com designates 69.169.237.12 as permitted sender) client-ip=69.169.237.12;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@mail2.disneyplus.com header.s=qjszkp75bktlordoct7k4kaknmjvpokh header.b="ROpoLX4/";
+       dkim=pass header.i=@amazonses.com header.s=gdwg2y3kokkkj5a55z2ilkup5wp5hhxx header.b="UG7L/zET";
+       spf=pass (google.com: domain of 0101019961a515f3-a384ac7b-dc09-4082-a908-3926290578ae-000000@from-us-west-2.mail2.disneyplus.com designates 69.169.237.12 as permitted sender) smtp.mailfrom=0101019961a515f3-a384ac7b-dc09-4082-a908-3926290578ae-000000@from-us-west-2.mail2.disneyplus.com;
+       dmarc=pass (p=QUARANTINE sp=QUARANTINE dis=NONE) header.from=disneyplus.com
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=qjszkp75bktlordoct7k4kaknmjvpokh; d=mail2.disneyplus.com;
+	t=1758279833; i=@trx.mail2.disneyplus.com;
+	h=From:To:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:Message-ID:Date;
+	bh=rrKnul0ybE62qOdyf7LeF17erQEc0fVW9EO2IS2EmZc=;
+	b=ROpoLX4/TrsXalam3FRjaX+YuIylJqB7/+cIRM0xVsDJHulyemM/K4rJl0fA1hPf
+	qzhhMtKXgSkg/JgY7nlPVU4XVVcuetH0E/egNPwBiwD1Q3p2BF2/m3kD0/AFmt6zN5f
+	kWSz16X0y9o1/f/oLd3BSWo3KTpgzH+zj5TmRODE=
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=gdwg2y3kokkkj5a55z2ilkup5wp5hhxx; d=amazonses.com; t=1758279833;
+	h=From:To:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:Message-ID:Date:Feedback-ID;
+	bh=rrKnul0ybE62qOdyf7LeF17erQEc0fVW9EO2IS2EmZc=;
+	b=UG7L/zETS3OIxjT+DRZWoMEmHf7i3g18MuSJIIMpg2bMn+lxa3BcPKgoX9DLdant
+	7kIKRN0lQBlghY+n3BSPWMK+rs1WMB6I6W03j1B7g/uj6KcbMBMruJSiMq1t7N3HsCx
+	FY1MMe5qeV3Y4Wkl8Ge5TWt9RzAXDzctlS7QaXbQ=
+From: Disney+ <disneyplus@trx.mail2.disneyplus.com>
+To: julianbenegas99@gmail.com
+Subject: We noticed a new login
+MIME-Version: 1.0
+Content-Type: text/html; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+Message-ID: <0101019961a515f3-a384ac7b-dc09-4082-a908-3926290578ae-000000@us-west-2.amazonses.com>
+Date: Fri, 19 Sep 2025 11:03:53 +0000
+Feedback-ID: ::1.us-west-2.yZf3I0oF+xJHgtO/v6gj7xKPD1Y1xdtG8QcRkcIeQJk=:AmazonSES
+X-SES-Outgoing: 2025.09.19-69.169.237.12
+
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.=
+w3.org/TR/html4/loose.dtd">
+<html xmlns=3D"http://www.w3.org/1999/xhtml" xmlns:v=3D"urn:schemas-microso=
+ft-com:vml" xmlns:o=3D"urn:schemas-microsoft-com:office:office" lang=3D"en"=
+>
+<head>
+<meta http-equiv=3D"Content-Type" content=3D"text/html;" charset=3D"utf-8" =
+/>
+<meta name=3D"viewport" content=3D"width=3Ddevice-width, initial-scale=3D1.=
+0" />
+<!--[if !mso]><!-->
+<meta http-equiv=3D"X-UA-Compatible" content=3D"IE=3Dedge" />
+<!--<![endif]-->
+<meta name=3D"color-scheme" content=3D"light">
+<meta name=3D"supported-color-schemes" content=3D"light">
+<style type=3D"text/css">
+{ {
+#if coms.styles.fontStackInfo
+}
+} { {
+coms.styles.fontStackInfo
+}
+} { {
+/if
+}
+} { {
+#if coms.styles.fontStackInfo2
+}
+} { {
+coms.styles.fontStackInfo2
+}
+} { {
+/if
+}
+}
+.ReadMsgBody {
+    width: 100%;
+}
+/* Forces Hotmail to display emails at full width */
+.ExternalClass {
+    width: 100%;
+}
+/* Hotmail table centering fix */
+.ExternalClass, .ExternalClass p, .ExternalClass span, .ExternalClass font,=
+ .ExternalClass td, .ExternalClass div {
+    line-height: 100%;
+}
+/* Forces Hotmail to display normal line spacing */
+.ExternalClass * {
+    line-height: 100%
+}
+p {
+    margin: 1em 0;
+}
+/* Yahoo paragraph fix */
+table td {
+    border-collapse: collapse;
+}
+/* Anti-aliasing font for Webkit-based browsers */
+td, span, a, b, p, h1, h2, h3, h4, h5, h6 {
+    -webkit-font-smoothing: antialiased;
+}
+/* This resolves the Outlook 07, 10, and Gmail td padding issue fix */
+      /* This resolves the issue when iphone puts links on dates, etc. */
+.appleLinksWhite a {
+    color: #ffffff;
+    text-decoration: none;
+}
+.appleLinksWhiteUL a {
+    color: #ffffff;
+    text-decoration: underline;
+}
+.appleLinksWhite2 a {
+    color: #F9F9F9 !important;
+    text-decoration: none !important;
+}
+.appleLinksGray a {
+    color: #1f326f;
+    text-decoration: none;
+}
+.appleLinksGray2 a {
+    color: #707070;
+    text-decoration: none;
+}
+.appleLinksGray3 a {
+    color: #95a1bc !important;
+    text-decoration: none !important;
+}
+.appleLinksGray4 a {
+    color: #afafaf !important;
+    text-decoration: none !important;
+}
+.appleLinksGray5 a {
+    color: #c0c0c0 !important;
+    text-decoration: none !important;
+}
+.appleLinksGray5UL a {
+    color: #c0c0c0 !important;
+    text-decoration: underline;
+}
+.appleLinksBlack a {
+    color: #000000 !important;
+    text-decoration: none;
+}
+.appleLinksGreen a {
+    color: #1a3c34 !important;
+}
+.blueLinks, .blueLinks a {
+    color: inherit !important;
+    text-decoration: none !important;
+}
+a.mobileshow, .mobilehide {
+    display: none;
+    color: #fff;/* for Gmail */
+}
+.tonline {
+    display: block !important;
+}
+.module {
+    margin: 0 !important;
+    border: none !important;
+}
+
+@media only screen and (max-width: 480px) {
+#background {
+    background-color: #ffffff !important;
+}
+}
+
+@media only screen and (max-width: 580px) {
+.module {
+    margin-bottom: -1px !important;
+    border-width: 1px !important;
+}
+}
+</style>
+<!--[if mso]>
+<style>
+td, a {
+font-family: Arial, sans-serif !important;
+}
+.buttonLink, .button2Link {
+background-color:transparent !important;
+border: transparent !important;
+}
+</style>
+<![endif]-->=20
+<!--[if gte mso 9]>
+<xml>
+<o:OfficeDocumentSettings>
+<o:AllowPNG/>
+<o:PixelsPerInch>96</o:PixelsPerInch>
+</o:OfficeDocumentSettings>
+</xml>
+<![endif]-->
+<title>MyDisney Email </title>
+</head>
+<body leftmargin=3D"0" topmargin=3D"0" marginwidth=3D"0" marginheight=3D"0"=
+ style=3D"width:100% !important;-webkit-text-size-adjust:none;-ms-text-size=
+-adjust:none;margin-top:0;margin-bottom:0;margin-right:0;margin-left:0;padd=
+ing-top:0;padding-bottom:0;padding-right:0;padding-left:0;background-image:=
+none;background-repeat:repeat;background-position:top left;background-attac=
+hment:scroll;">
+<span class=3D"preheader" style=3D"color:#F1F2F4;display:none!important;fon=
+t-size:1px;line-height:1px;max-height:0;max-width:0;mso-hide:all!important;=
+opacity:0;overflow:hidden;visibility:hidden">We noticed a new login</span>=
+=20
+<!-- Insert &zwnj;&nbsp; hack after hidden preview text -->
+<div style=3D"display: none; max-height: 0px; overflow: hidden;"> &nbsp;&zw=
+nj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;=
+&nbsp;&zwnj;
+  &nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&=
+nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbs=
+p;&zwnj;
+  &nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&=
+nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbs=
+p;&zwnj;
+  &nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&=
+nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbs=
+p;&zwnj;
+  &nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&=
+nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbs=
+p;&zwnj;
+  &nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&=
+nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbs=
+p;&zwnj;
+  &nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&=
+nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbs=
+p;&zwnj;
+  &nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&=
+nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbs=
+p;&zwnj;
+  &nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&=
+nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbs=
+p;&zwnj;
+  &nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&=
+nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbs=
+p;&zwnj;
+  &nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&=
+nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbs=
+p;&zwnj;
+  &nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&=
+nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbs=
+p;&zwnj;
+  &nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&=
+nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbs=
+p;&zwnj;
+  &nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&=
+nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbs=
+p;&zwnj;
+  &nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&=
+nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbs=
+p;&zwnj;
+  &nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&=
+nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbs=
+p;&zwnj;
+  &nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&=
+nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbs=
+p;&zwnj;
+  &nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&=
+nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbs=
+p;&zwnj;
+  &nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&=
+nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbs=
+p;&zwnj;
+  &nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&=
+nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbs=
+p;&zwnj;
+  &nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&=
+nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbs=
+p;&zwnj; </div>
+<table id=3D"background" role=3D"presentation" cellpadding=3D"0" cellspacin=
+g=3D"0" border=3D"0" align=3D"center" width=3D"100%" bgcolor=3D"#F1F2F4">
+  <tr>
+    <td style=3D"padding: 20px;"><table role=3D"presentation" cellpadding=
+=3D"0" cellspacing=3D"0" border=3D"0" align=3D"center" width=3D"440" bgcolo=
+r=3D"#F1F2F4" style=3D"width: 440px !important;">
+        <tr>
+          <td align=3D"left"><table role=3D"presentation" cellpadding=3D"0"=
+ cellspacing=3D"0" border=3D"0" width=3D"100%">
+              <tr>
+                <td> <!-- START MyDisney_Header -->
+
+<table class=3D"module" role=3D"presentation" cellpadding=3D"0" cellspacing=
+=3D"0" border=3D"0" width=3D"100%" align=3D"center">
+  <tr>
+    <td valign=3D"top" align=3D"center">
+      <table class=3D"module" role=3D"presentation" cellpadding=3D"0" cells=
+pacing=3D"0" border=3D"0" width=3D"100%" align=3D"center">
+        <tr>
+          <td valign=3D"top" align=3D"center"><a href=3D"https://us-west-2.=
+mail2.disneyplus.com/CL0/https:%2F%2Fmy.disney.com/1/0101019961a515f3-a384a=
+c7b-dc09-4082-a908-3926290578ae-000000/jSyFrmb7KqJBWHeLFu6RvmbCG1YKnIbohJzJ=
+yeldHdM=3D423" alias=3D"Header_logo" mso-deep-link=3D"true" style=3D"text-d=
+ecoration: none;"><img src=3D"https://prod-ripcut-delivery.disney-plus.net/=
+v1/variant/disney/2B8D814644D6D732CD8A2BD6B4E0757CAABF32B11746F2F23FA484616=
+52FB578" alt=3D"MyDisney" style=3D"display: block;height: auto;color:#fffff=
+f;font-family:Inspire, InspireTWDC, 'Trebuchet MS', Arial, sans-serif;font-=
+size:20px;text-align: center; font-weight:normal;" width=3D"440" border=3D"=
+0"></a></td>
+        </tr>
+      </table>
+    </td>
+  </tr>
+</table>
+<!-- END MyDisney_Header --> </td>
+              </tr>
+              <!-- =3D=3D=3D=3D=3D=3D START Body Modules =3D=3D=3D=3D=3D=3D=
+ -->=20
+              <!-- START Main_Body_Module -->
+             =20
+              <tr>
+                <td align=3D"left" style=3D"padding: 0px 0px 15px;"><table =
+class=3D"module" role=3D"presentation" cellpadding=3D"0" cellspacing=3D"0" =
+border=3D"0" width=3D"100%" bgcolor=3D"#ffffff" style=3D"border-radius: 0px=
+ 0px 12px 12px;border:2px solid #ffffff;">
+                    <tr>
+                      <td><table class=3D"module" role=3D"presentation" cel=
+lpadding=3D"0" cellspacing=3D"0" border=3D"0" width=3D"100%" bgcolor=3D"#ff=
+ffff" style=3D"border-radius: 0px 0px 12px 12px;border:2px solid #ffffff;">
+                          <tr>
+                            <td align=3D"left" style=3D"padding: 45px 45px =
+20px 45px;font-size: 35px; font-weight:600; color:#252526; font-family:'Not=
+o Sans Display', Arial, sans-serif;; letter-spacing:normal; line-height:43p=
+x; mso-line-height-rule: exactly;"> New login to Disney+ </td>
+                          </tr>
+                          <tr>
+                            <td align=3D"left" style=3D"padding: 0px 45px 2=
+0px 45px;font-size: 15px; color:#252526; font-family:'Noto Sans', Arial, sa=
+ns-serif; letter-spacing:normal; line-height: 25px; mso-line-height-rule: e=
+xactly;"> We noticed a new login to Disney+, was it you? Here are the detai=
+ls: <br>
+                              <br>
+                              <b> Device Type:  </b> iPad <br>
+                               <b> Location:  </b>  IE <i> (this may not be=
+ the exact location) </i>  <br>
+                               <b> Time:  </b> September 19, 2025 =20
+                             =20
+                              12:03 PM
+                             =20
+                             =20
+                               <br>
+                              <br>
+                              If this looks familiar, then you can ignore t=
+his message. You can also consider <a href=3D"https://us-west-2.mail2.disne=
+yplus.com/CL0/https:%2F%2Fdisneyplus.com%2Fidentity%2Fmanage-devices/1/0101=
+019961a515f3-a384ac7b-dc09-4082-a908-3926290578ae-000000/oy4YJoq4oder7ptdvP=
+VznOZyvmSWD6pbbRBPeWjXTxk=3D423" alias=3D"xxxx" style=3D"color:#3300ff;text=
+-decoration:none;">checking device activity</a>.<br>
+                              <br>
+                              <b> If this wasn't you, reset your password <=
+/b></td>
+                          </tr>
+                        </table></td>
+                    </tr>
+                    <tr>
+                      <td align=3D"center" style=3D"padding-bottom: 40px;" =
+class=3D"appleLinksWhite2"><div>=20
+                          <!--[if mso]>
+<v:roundrect xmlns:v=3D"urn:schemas-microsoft-com:vml" xmlns:w=3D"urn:schem=
+as-microsoft-com:office:word" href=3D"https://my.disney.com/edit/password" =
+alias=3D"alias" style=3D"height:50px;v-text-anchor:middle;width:350px;lette=
+r-spacing:'1.6px;" arcsize=3D28%" stroke=3D"f" fillcolor=3D"#3300ff">
+<w:anchorlock/>
+<center>
+<![endif]-->=20
+                          <a href=3D"https://us-west-2.mail2.disneyplus.com=
+/CL0/https:%2F%2Fmy.disney.com%2Fedit%2Fpassword/1/0101019961a515f3-a384ac7=
+b-dc09-4082-a908-3926290578ae-000000/alsPY-n6uO0ufIsAnZGw_V_EFMBgvorsuDLCIp=
+sMJws=3D423" mc-deep-link=3D"true" alias=3D"alias" class=3D"buttonLink" sty=
+le=3D"background-color:#3300ff;border-radius:28px;color:#f9f9f9;font-family=
+:'Noto Sans Display', Arial, sans-serif;;display:inline-block;font-size:16p=
+x;font-weight:600;line-height:50px;text-align:center;text-decoration:none;w=
+idth:350px;-webkit-text-size-adjust:none;">Reset Password</a>=20
+                          <!--[if mso]>
+</center>
+</v:roundrect>
+<![endif]-->=20
+                        </div></td>
+                    </tr>
+=09=09=09=09=09<tr>
+                      <td><table class=3D"module" role=3D"presentation" cel=
+lpadding=3D"0" cellspacing=3D"0" border=3D"0" width=3D"100%" bgcolor=3D"#ff=
+ffff" style=3D"border-radius: 0px 0px 12px 12px;border:2px solid #ffffff;">
+                         =20
+=09=09=09=09=09=09
+=09=09=09=09=09=09 =20
+                         <!-- START Rich_Text_White -->
+                                      =20
+                                            <tr>
+                                                <td align=3D"center">
+                                                    <table class=3D"module_=
+1" role=3D"presentation" cellpadding=3D"0" cellspacing=3D"0" border=3D"0" w=
+idth=3D"100%" align=3D"center" bgcolor=3D"#ffffff" style=3D"margin-bottom: =
+-1px; border-bottom: 1px solid #ffffff;">
+                                                        <tr>
+                                                           <td align=3D"lef=
+t" style=3D"padding:0px 40px 48px; font-size:15px; color: #000000; font-fam=
+ily:'Noto Sans', Arial, sans-serif;line-height:25px;font-weight:normal; mso=
+-line-height-rule: exactly;">We are always here to help. For any questions,=
+ please visit our <a href=3D"https://us-west-2.mail2.disneyplus.com/CL0/htt=
+ps:%2F%2Fhelp.disneyplus.com/1/0101019961a515f3-a384ac7b-dc09-4082-a908-392=
+6290578ae-000000/etsuSjYcV8jWhCr4jIuTZSlxNOwdJ-FRBlYNMAIkJY0=3D423"  style=
+=3D"color:#3300ff;text-decoration:none;" alias=3D"xxx" mc-deep-link=3D"fals=
+e">Help Center</a> for more information.
+                                                            </td>
+                                                        </tr>
+                                                    </table>
+                                                </td>
+                                            </tr>
+                                          =20
+                                            <!-- END Rich_Text_White -->
+                        </table></td>
+                    </tr>
+                  </table></td>
+              </tr>
+             =20
+              <!-- END Main_Body_Module -->=20
+             =20
+              <!-- START Educational_Body_Module -->
+             =20
+              <tr>
+                <td align=3D"center"><table class=3D"module" role=3D"presen=
+tation" cellpadding=3D"0" cellspacing=3D"0" border=3D"0" width=3D"100%" bgc=
+olor=3D"#ffffff" style=3D"border-radius: 12px;border:2px solid #ffffff;">
+                    <tr>
+                      <td><table class=3D"module" role=3D"presentation" cel=
+lpadding=3D"0" cellspacing=3D"0" border=3D"0" width=3D"100%" bgcolor=3D"#ff=
+ffff" style=3D"border-radius: 12px;border:2px solid #ffffff;">
+                          <tr>
+                            <td align=3D"left" style=3D"padding: 40px 45px =
+12px 45px;"><img src=3D"https://prod-ripcut-delivery.disney-plus.net/v1/var=
+iant/disney/C5721DEEDDF3F8CA256CA89D8206D7A4B1CC0CA1AC098E36CF8CB2C83962FD8=
+8" alt=3D"MyDisney" style=3D"display: block;height: auto;" width=3D"107" bo=
+rder=3D"0"></td>
+                          </tr>
+                          <tr>
+                            <td align=3D"left" style=3D"padding: 0px 45px 1=
+2px 45px; font-size: 22px; font-weight: 600; color:#252526; font-family:'No=
+to Sans', Arial, sans-serif; letter-spacing:normal; line-height: 27px; mso-=
+line-height-rule: exactly;"> More convenience. More&nbsp;joy. </td>
+                          </tr>
+                          <tr>
+                            <td align=3D"left" style=3D"padding: 0px 45px 1=
+2px 45px; font-size: 15px; color:#252526; font-family:'Noto Sans', Arial, s=
+ans-serif; letter-spacing:normal; line-height: 25px; mso-line-height-rule: =
+exactly;"> MyDisney lets you seamlessly log in to services and experiences =
+across The Walt Disney Family of Companies, such as Disney+, ESPN, Walt Dis=
+ney World, <a href=3D"https://us-west-2.mail2.disneyplus.com/CL0/https:%2F%=
+2Fmy.disney.com/2/0101019961a515f3-a384ac7b-dc09-4082-a908-3926290578ae-000=
+000/ukcFInj7_9sFsxdniRafgeDPDXRgAHctXs2IQSxAbws=3D423" alias=3D"faqURL" sty=
+le=3D"text-decoration:none;color:#3300ff;">and&nbsp;more</a>. </td>
+                          </tr>
+                          <tr>
+                            <td align=3D"left" style=3D"padding: 0px 45px 4=
+0px 45px;"><img src=3D"https://prod-ripcut-delivery.disney-plus.net/v1/vari=
+ant/disney/8BB5683858F7FF23924BC9B4DE85744EAFB971A086C617A3084DA98204655589=
+" alt=3D"Brands" style=3D"display: block;height: auto;" width=3D"285" borde=
+r=3D"0"></td>
+                          </tr>
+                        </table></td>
+                    </tr>
+                  </table></td>
+              </tr>
+             =20
+              <!-- END Educational_Body_Module -->=20
+              <!-- =3D=3D=3D=3D=3D=3D END Body Modules =3D=3D=3D=3D=3D=3D=
+=3D=3D -->
+            </table></td>
+        </tr>
+        <tr>
+          <td align=3D"center"><table class=3D"module" role=3D"presentation=
+" cellpadding=3D"0" cellspacing=3D"0" border=3D"0" width=3D"100%" bgcolor=
+=3D"#F1F2F4">
+              <tr>
+                <td> =20
+<table role=3D"presentation" width=3D"100%" cellspacing=3D"0" cellpadding=
+=3D"0" border=3D"0">
+  <tr>
+    <td style=3D"padding: 10px;">
+      <table role=3D"presentation" width=3D"100%" cellspacing=3D"0" cellpad=
+ding=3D"0" border=3D"0">
+        <tr>
+          <td style=3D"font-size: 14px; font-family: 'Noto Sans', Arial, sa=
+ns-serif; line-height: 24px;mso-line-height-rule:exactly; color: #252526;" =
+align=3D"left">
+    Please do not respond as this address does not accept email and you wil=
+l not get a response. This service email contains essential information rel=
+ating to your Disney+ account, your recent purchase, booking or subscriptio=
+n to one of our services. At Disney we respect and protect your privacy in =
+accordance with our <a href=3D"https://us-west-2.mail2.disneyplus.com/CL0/h=
+ttps:%2F%2Fwww.disneyplus.com%2Flegal%2Fprivacy-policy/1/0101019961a515f3-a=
+384ac7b-dc09-4082-a908-3926290578ae-000000/XBT8EDqOPAwNhbIF5YOGIgbZoN3ijeAR=
+qGvJhEgEPoc=3D423" alias=3D"privacy_policy" style=3D"text-decoration:underl=
+ine;color:#252526;">Privacy Policy</a>. For any questions, please visit our=
+ Help Center.<br><br>This service email has been sent by Disney Streaming S=
+ervices LLC, <a href=3D"#" style=3D"text-decoration:none;color: #252526; cu=
+rsor:text;">1211 Avenue of Americas, New York, NY 10036 on behalf of The Wa=
+lt Disney Company (Argentina) S.A. with address at Tucum=C3=A1n 1, Piso 4=
+=C2=BA (C1049AAA)</a> Ciudad Aut=C3=B3noma de Buenos Aires, Argentina.<br><=
+br><a href=3D"https://us-west-2.mail2.disneyplus.com/CL0/https:%2F%2Fwww.di=
+sneyplus.com%2Flegal%2Fsubscriber-agreement/1/0101019961a515f3-a384ac7b-dc0=
+9-4082-a908-3926290578ae-000000/jtJ_WO4xoMfOXW_vWBotamKGnEjy6NfGqameaSlwYMM=
+=3D423" alias=3D"subscriber_agreement" style=3D"text-decoration:underline;c=
+olor:#252526;">Subscriber Agreement</a> =E2=80=93 <a href=3D"https://us-wes=
+t-2.mail2.disneyplus.com/CL0/https:%2F%2Fwww.disneyplus.com%2Flegal%2Fpriva=
+cy-policy/2/0101019961a515f3-a384ac7b-dc09-4082-a908-3926290578ae-000000/G8=
+dHNL79mP4KuqBUPNSKrLWTaowhImetTjnXrsUQK94=3D423" alias=3D"privacy_policy" s=
+tyle=3D"text-decoration:underline;color:#252526;">Privacy Policy</a><br><br=
+>&copy; 2025 Disney and its related entities. All Rights Reserved.<br><br>
+
+<br><br>SRC: a5334_AR_EN
+          </td>
+        </tr>
+      </table>
+    </td>
+  </tr>
+</table>
+  </td>
+              </tr>
+            </table></td>
+        </tr>
+      </table></td>
+  </tr>
+</table>
+<custom name=3D"opencounter" type=3D"tracking" />
+<img alt=3D"" src=3D"http://us-west-2.mail2.disneyplus.com/CI0/0101019961a5=
+15f3-a384ac7b-dc09-4082-a908-3926290578ae-000000/8aTUqSPrMNcZQgIGKNPH0wDZtm=
+FAAY011yoQcigub9c=3D423" style=3D"display: none; width: 1px; height: 1px;">
+</body>
+</html>
